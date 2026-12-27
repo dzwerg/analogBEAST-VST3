@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>analogBEAST — Six-voice synthesizer</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <img src="logo.svg" alt="" />
+          <div>analog<b>BEAST</b><small>Polyphonic synthesizer</small></div>
+        </div>
+        <div class="library">
+          <div class="browser">
+            <button id="prev" title="Previous patch" data-icon="left"></button>
+            <div class="patch">
+              <span id="number"></span><strong id="name"></strong><i data-icon="down"></i
+              ><select id="presets" aria-label="Preset"></select>
+            </div>
+            <button id="next" title="Next patch" data-icon="right"></button>
+          </div>
+          <button id="save" title="Save user patch" data-icon="save"></button>
+          <button id="random" title="Randomize patch" data-icon="dice"></button>
+          <button id="files" title="Patch files · Import / export" data-icon="folder"></button>
+        </div>
+        <div class="tools">
+          <button id="midi" title="MIDI input and CC learn">
+            <em></em>MIDI<i data-icon="down"></i>
+          </button>
+          <button id="record" title="Record WAV"><em></em><span>Rec</span></button>
+          <button id="power" title="Start or suspend audio">
+            <i data-icon="power"></i><span>Start audio</span>
+          </button>
+        </div>
+      </header>
+      <div class="panel">
+        <section class="osc one">
+          <h2>Oscillator 1</h2>
+          <div class="row">
+            <div data-wave="8"></div>
+            <div data-knob="2"></div>
+            <div data-knob="11"></div>
+          </div>
+        </section>
+        <section class="osc two">
+          <h2>Oscillator 2</h2>
+          <div class="row">
+            <div class="wave-mode">
+              <div data-wave="9"></div>
+              <div data-select="10"></div>
+            </div>
+            <div data-knob="7"></div>
+            <div data-knob="12"></div>
+          </div>
+        </section>
+        <section class="mixer">
+          <div class="mix">
+            <h2>Mixer</h2>
+            <div class="row">
+              <div data-knob="4"></div>
+              <div data-knob="5"></div>
+              <div data-knob="23"></div>
+              <div data-knob="25"></div>
+            </div>
+            <div class="partials">
+              <div data-select="24"></div>
+              <div data-select="26"></div>
+            </div>
+          </div>
+          <div class="noise">
+            <h2>Noise</h2>
+            <div class="row"><div data-knob="6"></div></div>
+          </div>
+        </section>
+        <section class="filter">
+          <h2>
+            Filter
+            <div data-select="13"></div>
+          </h2>
+          <div class="row">
+            <div class="orange" data-knob="0"></div>
+            <div data-knob="1"></div>
+            <div data-knob="14"></div>
+            <div data-knob="15"></div>
+            <div data-knob="22"></div>
+          </div>
+        </section>
+        <section class="master">
+          <div class="screen">
+            <nav>
+              <button id="scope" class="selected">Scope</button
+              ><button id="spectrum">Spectrum</button><span id="signal">Patch</span>
+            </nav>
+            <canvas aria-label="Output analyzer"></canvas>
+            <div class="meter"><div id="level"></div></div>
+          </div>
+          <div class="volume">
+            <h2>Master</h2>
+            <div class="orange" data-knob="43"></div>
+          </div>
+        </section>
+        <section class="env">
+          <h2>
+            Envelopes<button id="reset" title="Restart filter envelope" data-icon="reset">
+              EG reset
+            </button>
+          </h2>
+          <div class="row">
+            <div class="bank">
+              <span>Amp</span>
+              <div class="row">
+                <div data-fader="39"></div>
+                <div data-fader="40"></div>
+                <div data-fader="41"></div>
+                <div data-fader="42"></div>
+              </div>
+            </div>
+            <div class="bank">
+              <span>Filter</span>
+              <div class="row">
+                <div data-fader="17"></div>
+                <div data-fader="18"></div>
+                <div data-fader="19"></div>
+                <div data-fader="20"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="voice">
+          <h2>Voicing</h2>
+          <div class="row">
+            <div>
+              <div data-select="28"></div>
+              <div data-knob="27"></div>
+            </div>
+            <div>
+              <div data-select="29"></div>
+              <div data-knob="30"></div>
+            </div>
+          </div>
+        </section>
+        <section class="mod">
+          <h2>Modulation</h2>
+          <div class="row">
+            <div class="lfo">
+              <div data-wave="38"></div>
+              <div data-knob="37"></div>
+            </div>
+            <div class="matrix">
+              <span>Source</span><span>Target</span><span>Depth</span>
+              <div data-select="31"></div>
+              <div data-select="32"></div>
+              <div data-slider="33"></div>
+              <div data-select="34"></div>
+              <div data-select="35"></div>
+              <div data-slider="36"></div>
+            </div>
+          </div>
+        </section>
+        <section class="fold">
+          <h2>Wavefolder</h2>
+          <div class="row"><div data-knob="3"></div></div>
+        </section>
+        <section class="dist">
+          <h2>Distortion</h2>
+          <div class="row">
+            <button id="dist" title="Soft saturation ×4">
+              <span class="switch"></span><output></output>
+            </button>
+          </div>
+        </section>
+      </div>
+      <div class="lower">
+        <div class="performance">
+          <div class="wheels">
+            <div id="pitch">Pitch</div>
+            <div id="wheel">Mod</div>
+          </div>
+          <div class="octave">
+            <button id="minus" title="Octave down (Z)">−</button><span>Oct <b>0</b></span
+            ><button id="plus" title="Octave up (X)">+</button>
+          </div>
+        </div>
+        <div id="keys" aria-label="Keyboard"></div>
+      </div>
+      <footer>
+        <button id="help" data-icon="help">Controls</button>
+        <span id="status" role="status">Play keys A – K or tap the keyboard</span>
+        <div class="foot-actions">
+          <button id="learn" title="Map a MIDI controller">MIDI Learn</button
+          ><button id="panic" data-icon="panic" title="All notes off (Esc)">Panic</button>
+        </div>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog">
+        <h3></h3>
+        <button data-icon="close" title="Close"></button>
+      </form>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

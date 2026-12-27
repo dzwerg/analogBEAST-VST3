@@ -20,7 +20,7 @@ public:
  void PLUGIN_API onTimer() override{if(window)window->pump();}
 #endif
 public:
- explicit Editor(Beast* b):owner(b){setRect(ViewRect(0,0,1200,780));}
+ explicit Editor(Beast* b):owner(b){setRect(ViewRect(0,0,1200,850));}
  tresult PLUGIN_API isPlatformTypeSupported(FIDString type) override{
 #if SMTG_OS_LINUX
  auto target=kPlatformTypeX11EmbedWindowID;

@@ -1,0 +1,24 @@
+set -eu
+export WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1
+build/windowtest "$1/Contents/x86_64-linux/analogBEAST.so" &
+pid=$!
+trap 'kill "$pid" || true' EXIT
+sleep 5
+xdotool windowfocus "$(xdotool search --pid "$pid" --name analog|head -1)"
+shot(){ sleep 1; import -window root -crop 1200x850+0+0 "$1.png"; }
+click(){ xdotool mousemove "$1" "$2" click 1; }
+shot instrument
+test "$(convert instrument.png -format %k info:)" -gt 300
+click 708 56
+shot next
+! cmp -s instrument.png next.png || exit 1
+click 848 123
+xdotool mousemove 515 740 mousedown 1
+shot spectrum
+xdotool mouseup 1
+xdotool mousemove 699 288 mousedown 1
+shot filter
+xdotool mouseup 1 key Escape
+click 889 56
+shot teacher
+kill -0 "$pid"

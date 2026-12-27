@@ -63,9 +63,11 @@ export function audio(){
  new ResizeObserver(()=>{canvas.width=canvas.clientWidth*2;canvas.height=canvas.clientHeight*2;paint()}).observe(canvas)
  for(const id of ['scope','spectrum'])$('#'+id).onclick=()=>{
   spectrum=id==='spectrum'
+  silent=false
   $('#scope').classList.toggle('selected',!spectrum)
   $('#spectrum').classList.toggle('selected',spectrum)
  }
+ let silent=false
  let next=0
  const held=new Map()
  return {
@@ -73,6 +75,8 @@ export function audio(){
   frame(samples){
    let peak=0
    for(let i=0;i<2048;i++)peak=Math.max(peak,Math.abs(trace[i]=samples[i]/32767))
+   if(!peak&&silent)return
+   silent=!peak
    if(spectrum)fft()
    const db=20*Math.log10(peak)
    $('#signal').textContent=peak<.0001?'−∞ dB':db.toFixed(1)+' dB'

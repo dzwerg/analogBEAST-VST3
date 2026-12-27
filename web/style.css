@@ -1447,3 +1447,5 @@ canvas {
 select option, select optgroup {background:#fff;color:#161616}
 html,body{margin:0;padding:0}
 main{width:99vw}
+#lesson #language {background:#292a2c!important;color:white!important}
+#lesson select option {background:#fff!important;color:#161616!important}

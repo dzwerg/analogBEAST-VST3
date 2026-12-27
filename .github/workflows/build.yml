@@ -31,13 +31,30 @@ jobs:
           opts=()
           if [[ "$RUNNER_OS" == macOS ]]; then opts+=("-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0); fi
           cmake -S . -B build -DVST3_SDK="$GITHUB_WORKSPACE/sdk" -DCMAKE_BUILD_TYPE=Release "${opts[@]}"
-      - run: cmake --build build --config Release --target analogBEAST validator --parallel 3
+      - run: cmake --build build --config Release --target analogBEAST validator hostcheck windowtest --parallel 3
       - name: Verify
         shell: bash
         run: |
           vst=$(find build -type d -name analogBEAST.vst3 |head -1)
           tool=$(find build -type f \( -name validator -o -name validator.exe \) |head -1)
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            lipo -verify_arch arm64 x86_64 "$vst/Contents/MacOS/analogBEAST"
+            codesign --force --deep --sign - "$vst"
+          fi
           "$tool" "$vst"
+          "$(find build -type f \( -name hostcheck -o -name hostcheck.exe \) |head -1)"
+          case "$RUNNER_OS" in
+            macOS) build/windowtest "$PWD/$vst";;
+            Windows) build/Release/windowtest.exe "$vst/Contents/x86_64-win/analogBEAST.vst3";;
+            Linux) xvfb-run -a -s '-screen 0 1600x1100x24' bash tests/window.sh "$vst";;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens-${{ runner.os }}
+          path: |
+            *.png
+            *.bmp
       - uses: actions/upload-artifact@v4
         with:
           name: analogBEAST-${{ runner.os }}

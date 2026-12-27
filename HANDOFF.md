@@ -9,3 +9,6 @@ Linux and macOS processor-only CI passed. Normalized Windows SDK path after CMak
 
 ## Host checkpoint
 Linux hostcheck passed locally. Added SDK window hosts on three systems, fixed macOS language setup and Teacher selector contrast. Observed stalled rendering under Xvfb during continuous repaint. Skip repeated silent traces, use software rendering in the Linux test. Confirmed 1200 × 850 Linux editor includes footer. Next inspect menu, active output, CI matrix and package.
+
+## Packaging checkpoint
+Run 52138275521 passed Windows including a real preset click. Linked Cocoa into the macOS test host for CFRelease. Linux validator and automation passed, then X_SetInputFocus targeted a hidden window. Restrict lookup to the mapped host. Added 7+7 preset checks, matching source, ZIP and draft gating on all jobs. Test open menus without inherited tooltips.

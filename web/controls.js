@@ -180,6 +180,7 @@ export function controls(read, change, reset, learn) {
       s.label +
       '"></select>';
     const sel = el.querySelector('select');
+    sel.title = '';
     s.options.forEach((name, j) => sel.add(new Option(name, j + s.min)));
     sel.onchange = () => change(i, Number(sel.value));
     register(el, i, (v, t, value) => {

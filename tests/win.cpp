@@ -36,4 +36,5 @@ int main(int argc,char** argv){
   waitUI(900);capture(w,x==708?"next.bmp":"teacher.bmp");
  }
  printf("Host change %d\n",v.changed());
+ return v.changed()?0:6;
 }

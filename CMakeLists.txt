@@ -44,6 +44,7 @@ add_executable(hostcheck tests/host.cpp
 target_link_libraries(hostcheck PRIVATE sdk sdk_hosting)
 if(APPLE)
  add_executable(windowtest tests/mac.mm)
+ target_link_libraries(hostcheck PRIVATE "-framework Cocoa")
  target_compile_options(windowtest PRIVATE -fobjc-arc)
  target_link_libraries(windowtest PRIVATE sdk "-framework Cocoa" "-framework WebKit")
 elseif(WIN32)

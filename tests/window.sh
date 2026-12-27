@@ -3,8 +3,8 @@ export WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1
 build/windowtest "$1/Contents/x86_64-linux/analogBEAST.so" &
 pid=$!
 trap 'kill "$pid" || true' EXIT
-sleep 5
-xdotool windowfocus "$(xdotool search --pid "$pid" --name analog|head -1)"
+sleep 7
+xdotool windowfocus "$(xdotool search --onlyvisible --name "^analogBEAST Host$"|head -1)"
 shot(){ sleep 1; import -window root -crop 1200x850+0+0 "$1.png"; }
 click(){ xdotool mousemove "$1" "$2" click 1; }
 shot instrument
@@ -14,7 +14,7 @@ shot next
 ! cmp -s instrument.png next.png || exit 1
 click 848 123
 xdotool mousemove 515 740 mousedown 1
-shot spectrum
+sleep 2; shot spectrum
 xdotool mouseup 1
 xdotool mousemove 699 288 mousedown 1
 shot filter

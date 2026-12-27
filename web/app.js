@@ -459,6 +459,7 @@ window.receive=async(raw,samples,meta)=>{
  if(meta!==null){
  ready=false
  const state=meta?JSON.parse(decodeURIComponent(escape(atob(meta)))):{}
+ for(const k of Object.keys(memory))delete memory[k]
  Object.assign(memory,state.memory||{})
  user=storage.get('patches',[]).filter(validPatch);previous=JSON.stringify(user);list()
  if(inClass)await switchMode()

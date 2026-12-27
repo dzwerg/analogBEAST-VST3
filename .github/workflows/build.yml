@@ -24,6 +24,9 @@ jobs:
         run: nuget install Microsoft.Web.WebView2 -Version 1.0.2903.40 -OutputDirectory deps -ExcludeVersion
       - run: npm ci && npm run build
         shell: bash
+      - run: node tests/presets.mjs
+      - if: runner.os == 'Linux'
+        run: g++ -std=c++17 -fwrapv -O3 tests/render.cpp -o /tmp/render && node tests/audio.mjs /tmp/render
       - name: Configure
         shell: bash
         run: |
@@ -48,6 +51,7 @@ jobs:
             Windows) build/Release/windowtest.exe "$vst/Contents/x86_64-win/analogBEAST.vst3";;
             Linux) xvfb-run -a -s '-screen 0 1600x1100x24' bash tests/window.sh "$vst";;
           esac
+          python3 package.py "$vst" "$RUNNER_OS"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,5 +62,25 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: analogBEAST-${{ runner.os }}
-          path: build/VST3/Release/analogBEAST.vst3
+          path: 'analogBEAST-*.zip'
           if-no-files-found: error
+  draft:
+    if: contains(github.event.head_commit.message, '[draft]')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: analogBEAST-*
+          merge-multiple: true
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(ls dist/*.zip | wc -l)" = 3
+          git archive --prefix=analogBEAST-0.1.0/ --format=zip -o dist/analogBEAST-0.1.0-source.zip HEAD
+          (cd dist && sha256sum *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
+          gh release create v0.1.0 --draft --target "$GITHUB_SHA" --title "analogBEAST VST3 0.1.0" -F RELEASE.md dist/*

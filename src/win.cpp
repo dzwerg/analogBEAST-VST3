@@ -31,7 +31,7 @@ void save(HWND parent,std::wstring s){
 }
 struct State{
  HWND parent;
- RECT rect{0,0,1200,780};
+ RECT rect{0,0,1200,850};
  Respond send;
  ComPtr<ICoreWebView2Controller> controller;
  ComPtr<ICoreWebView2> web;

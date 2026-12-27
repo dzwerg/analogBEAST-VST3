@@ -3,6 +3,7 @@
 #include "pluginterfaces/vst/ivstaudioprocessor.h"
 #include "pluginterfaces/gui/iplugview.h"
 #include <gtk/gtkx.h>
+#include <X11/Xlib.h>
 #include <dlfcn.h>
 #include <cstdio>
 using namespace Steinberg;
@@ -20,13 +21,13 @@ int main(int argc,char** argv){
  part->initialize(nullptr);
  FUnknownPtr<IEditController> controller(part);
  auto view=controller->createView(ViewType::kEditor);
- GtkWidget* frame=gtk_window_new(GTK_WINDOW_TOPLEVEL);
- gtk_window_set_title(GTK_WINDOW(frame),"analogBEAST Host");
- gtk_window_set_default_size(GTK_WINDOW(frame),1200,850);
- auto socket=gtk_socket_new();
- gtk_container_add(GTK_CONTAINER(frame),socket);gtk_widget_show_all(frame);
- if(!view||view->attached((void*)gtk_socket_get_id(GTK_SOCKET(socket)),kPlatformTypeX11EmbedWindowID)!=kResultOk)return 4;
- g_signal_connect(frame,"delete-event",G_CALLBACK(+[](GtkWidget*,GdkEvent*,gpointer)->gboolean{gtk_main_quit();return TRUE;}),nullptr);
+ Display* display=XOpenDisplay(nullptr);
+ auto frame=XCreateSimpleWindow(display,DefaultRootWindow(display),0,0,1200,850,0,0,0);
+ XStoreName(display,frame,"analogBEAST Host");
+ XMapRaised(display,frame);
+ XSync(display,False);
+ if(!view||view->attached((void*)frame,kPlatformTypeX11EmbedWindowID)!=kResultOk)return 4;
+ ViewRect rect(0,0,1200,850);view->onSize(&rect);
  FUnknownPtr<IAudioProcessor> audio(part);
  ProcessSetup setup{kRealtime,kSample32,480,48000};
  audio->setupProcessing(setup);part->setActive(true);audio->setProcessing(true);

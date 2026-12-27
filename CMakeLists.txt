@@ -36,7 +36,7 @@ endif()
 if(UNIX AND NOT APPLE)
   add_executable(windowtest tests/window.cpp)
   target_include_directories(windowtest PRIVATE ${WEBKIT_INCLUDE_DIRS})
-  target_link_libraries(windowtest PRIVATE sdk sdk_hosting ${WEBKIT_LIBRARIES} dl)
+  target_link_libraries(windowtest PRIVATE sdk sdk_hosting ${WEBKIT_LIBRARIES} X11 dl)
 endif()
 add_executable(hostcheck tests/host.cpp
  "${public_sdk_SOURCE_DIR}/source/common/memorystream.cpp"

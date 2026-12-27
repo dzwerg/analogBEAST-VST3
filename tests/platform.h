@@ -17,6 +17,6 @@ struct TestView {
   if(!view||view->attached(parent,platform)!=kResultOk)std::abort();
   ViewRect r(0,0,1200,850);view->onSize(&r);
  }
- bool changed(){Steinberg::FUnknownPtr<Steinberg::Vst::IEditController> c(part);return c->getParamNormalized(1)!=106./127.;}
+ bool changed(){Steinberg::FUnknownPtr<Steinberg::Vst::IEditController> c(part);return c->getParamNormalized(1)>82.9/127.&&c->getParamNormalized(1)<83.1/127.;}
  ~TestView(){view->removed();view->release();part->terminate();part->release();}
 };

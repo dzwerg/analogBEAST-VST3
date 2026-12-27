@@ -43,7 +43,14 @@ struct Panel final: ::WindowInterface {
   g_signal_handlers_disconnect_by_data(manager,this);
   gtk_widget_destroy(plug);g_object_unref(plug);g_object_unref(manager);
  }
- void resize(int w,int h) override{gtk_window_resize(GTK_WINDOW(plug),w,h);}
+ void resize(int w,int h) override{
+  gtk_window_resize(GTK_WINDOW(plug),w,h);
+  // Raw X11 VST parents may not act as an XEmbed window manager.
+  if(gtk_widget_is_toplevel(plug))if(auto child=gtk_widget_get_window(plug)){
+   gdk_window_move_resize(child,0,0,w,h);
+   gdk_window_show(child);
+  }
+ }
  void pump() override{for(int j=0;j<12&&g_main_context_iteration(nullptr,FALSE);j++){}}
 };
 }

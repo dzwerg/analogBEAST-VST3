@@ -41,7 +41,7 @@ jobs:
           vst=$(find build -type d -name analogBEAST.vst3 |head -1)
           tool=$(find build -type f \( -name validator -o -name validator.exe \) |head -1)
           if [[ "$RUNNER_OS" == macOS ]]; then
-            lipo -verify_arch arm64 x86_64 "$vst/Contents/MacOS/analogBEAST"
+            lipo "$vst/Contents/MacOS/analogBEAST" -verify_arch arm64 x86_64
             codesign --force --deep --sign - "$vst"
           fi
           "$tool" "$vst"

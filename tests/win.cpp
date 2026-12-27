@@ -29,9 +29,9 @@ int main(int argc,char** argv){
  HWND w=CreateWindowW(L"STATIC",L"analogBEAST",WS_VISIBLE|WS_POPUP,0,0,1200,850,nullptr,nullptr,GetModuleHandleW(nullptr),nullptr);
  SetForegroundWindow(w);
  TestView v(get(),w,Steinberg::kPlatformTypeHWND);
- waitUI(6000);capture(w,"instrument.bmp");
+ waitUI(10000);capture(w,"instrument.bmp");
  for(int x:{708,889}){
-  SetCursorPos(x,60);waitUI(200);
+  SetCursorPos(x,56);waitUI(200);
   mouse_event(MOUSEEVENTF_LEFTDOWN,0,0,0,0);waitUI(80);mouse_event(MOUSEEVENTF_LEFTUP,0,0,0,0);
   waitUI(900);capture(w,x==708?"next.bmp":"teacher.bmp");
  }

@@ -128,4 +128,5 @@ export function teach(course,load,specs,storage){
  }
  localize()
  show(storage.get('lesson',0))
+ box.syncValues=raw=>{values=raw.slice();show(i,comparing,true)}
 }

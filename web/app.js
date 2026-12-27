@@ -443,7 +443,7 @@ $('#panic').onclick=()=>{keyboard.panic();host('panic')}
 let last=[],ready=false,pending=false,prior=''
 function saveFrame(){
  if(!ready)return
- const doc=JSON.stringify({patch,memory,hidden:$('.lower').hidden,inClass,studio,lessonState})
+ const doc=JSON.stringify({patch,memory,octave:keyboard.octave,spectrum:$("#spectrum").classList.contains("selected"),hidden:$('.lower').hidden,inClass,studio,lessonState})
  if(doc!==prior){prior=doc;host('meta '+btoa(unescape(encodeURIComponent(doc))))}
 }
 window.edited=next=>{
@@ -468,6 +468,8 @@ window.receive=async(raw,samples,meta)=>{
  studio=state.studio
  lessonState=state.lessonState
  $('.lower').hidden=!!state.hidden
+ keyboard.restoreOctave(state.octave)
+ $(state.spectrum?"#spectrum":"#scope").click()
  const target=validPatch(state.patch)?state.patch:factory[3]
  load(patches.find(x=>x.name===target.name&&x.values.every((v,i)=>v===target.values[i]))||target,true)
  last=[]
@@ -475,6 +477,7 @@ window.receive=async(raw,samples,meta)=>{
  }
  if(raw.some((v,i)=>v!==last[i])){
   values=raw.slice();last=raw.slice();paint();name();$('#wheel').paint(raw[11])
+  if(inClass)lessonBox?.syncValues(raw)
  }
  sound.frame(samples)
  saveFrame()

@@ -239,6 +239,8 @@ export function input(audio, change, status, dialog, storage) {
   };
   return {
     panic,
+    get octave(){return octave},
+    restoreOctave(n){transpose((Number.isInteger(n)?n:0)-octave)},
     learn(i, el) {
       if (!learning) return;
       $('.learning')?.classList.remove('learning');

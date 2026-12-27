@@ -131,6 +131,7 @@ public:
    if(c.type==3)synth.panic();
    if(c.type==4)++synth.field.reset_generation[0];
    if(c.type==5)synth.bend[0]=c.id/8192.f;
+   if(c.type==6)for(auto& key:synth.voices)if(key.active&&key.id<=-2){key.tail=true;key.flags|=2;}
   }
   if(overflow.exchange(false))synth.panic();
   struct Point{IParamValueQueue* q;int n,at;double value;};
@@ -187,6 +188,7 @@ public:
   else if(op=="on"&&in>>i>>v>>z&&i>=0&&unsigned(v)<128&&unsigned(z)<=127)enqueue({1,i,v,z});
   else if(op=="off"&&in>>i)enqueue({2,i});
   else if(op=="panic")enqueue({3});
+  else if(op=="detach")enqueue({6});
   else if(op=="reset")enqueue({4});
   else if(op=="bend"&&in>>i&&i>=-8192&&i<=8192)enqueue({5,i});
   return {};

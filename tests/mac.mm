@@ -35,5 +35,15 @@ int main(int argc,char** argv){
   }];
   waitUI(1.5);if(!ok)return 5;
  }
+
+ [web evaluateJavaScript:@"['plus','spectrum','midi'].forEach(id=>document.getElementById(id).click())" completionHandler:nil];
+ waitUI(1);
+ v.view->removed();
+ if(v.view->attached((__bridge void*)w.contentView,Steinberg::kPlatformTypeNSView)!=Steinberg::kResultOk)return 7;
+ waitUI(4);
+ web=(WKWebView*)w.contentView.subviews.firstObject;
+ __block BOOL restored=NO;
+ [web evaluateJavaScript:@"document.body.classList.contains('learning') && document.querySelector('.octave b').textContent==='+1' && document.querySelector('.lower').hidden && document.querySelector('#spectrum').classList.contains('selected')" completionHandler:^(id value,NSError* error){restored=[value boolValue];}];
+ waitUI(1);if(!restored)return 8;
  }
 }

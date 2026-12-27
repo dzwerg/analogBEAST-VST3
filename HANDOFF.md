@@ -18,3 +18,6 @@ Run 52155426585 Windows package passed. Corrected lipo input ordering. Linux tes
 
 ## Editor regression checkpoint
 Run 52155958504 passed macOS universal and Linux. Windows host checked Noisy Keys cutoff after Teacher loaded a different sound. Check it immediately after Next as on macOS. Added Intel validator and host execution on Mac. Local X11 review found a tooltip covering filter entries and a layout issue after Teacher. Verified clear menu and lesson list, restored studio, keyboard hide/show and all three languages. Enforce hidden lesson layout even after removing learning class.
+
+## Release candidate
+CI 52156363854 passed all jobs. Draft 499901759 created for 8e60886. Inspected macOS archive and found blank CMake plist metadata. Added explicit bundle ID and version check. Reopen test covers spectrum, octave, keyboard and Teacher, with release of editor-only notes on detach. Six voices over seven presets at five rates used 1.469–3.168% of one CPU locally (DSP-only, four seconds per case, g++ -O3 -fwrapv). Initial reference render repeated with zero WEB error. Refresh existing draft only after all new tests succeed.

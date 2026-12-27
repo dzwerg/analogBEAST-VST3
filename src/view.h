@@ -48,7 +48,7 @@ public:
   if(loop)loop->unregisterTimer(this);
   loop=nullptr;
 #endif
-  window.reset();return CPluginView::removed();
+  window.reset();owner->message("detach",seen);return CPluginView::removed();
  }
  tresult PLUGIN_API canResize() override{return kResultTrue;}
  tresult PLUGIN_API checkSizeConstraint(ViewRect* r) override{

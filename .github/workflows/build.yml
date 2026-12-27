@@ -15,3 +15,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash sdk.sh sdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev xvfb xdotool imagemagick
+      - if: runner.os == 'Windows'
+        run: nuget install Microsoft.Web.WebView2 -Version 1.0.2903.40 -OutputDirectory deps -ExcludeVersion
+      - name: Configure
+        shell: bash
+        run: |
+          set -e
+          opts=()
+          if [[ "$RUNNER_OS" == macOS ]]; then opts+=("-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0); fi
+          cmake -S . -B build -DVST3_SDK="$GITHUB_WORKSPACE/sdk" -DCMAKE_BUILD_TYPE=Release "${opts[@]}"
+      - run: cmake --build build --config Release --target analogBEAST validator --parallel 3
+      - name: Verify
+        shell: bash
+        run: |
+          vst=$(find build -type d -name analogBEAST.vst3 |head -1)
+          tool=$(find build -type f \( -name validator -o -name validator.exe \) |head -1)
+          "$tool" "$vst"

@@ -15,3 +15,6 @@ Run 52138275521 passed Windows including a real preset click. Linked Cocoa into 
 
 ## Native X11 checkpoint
 Run 52155426585 Windows package passed. Corrected lipo input ordering. Linux test now uses a raw X11 host window on a distinct connection to represent a DAW. Map and size the foreign GtkPlug explicitly because an unmanaged parent left it at 200 × 200. Verified the full 1200 × 850 initial frame locally and wait for actual content before testing. Removed tooltip obscuring native menu entries. Require the exact expected cutoff after the Mac/Windows preset click.
+
+## Editor regression checkpoint
+Run 52155958504 passed macOS universal and Linux. Windows host checked Noisy Keys cutoff after Teacher loaded a different sound. Check it immediately after Next as on macOS. Added Intel validator and host execution on Mac. Local X11 review found a tooltip covering filter entries and a layout issue after Teacher. Verified clear menu and lesson list, restored studio, keyboard hide/show and all three languages. Enforce hidden lesson layout even after removing learning class.

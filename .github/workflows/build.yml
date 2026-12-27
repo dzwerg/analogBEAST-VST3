@@ -45,6 +45,10 @@ jobs:
             codesign --force --deep --sign - "$vst"
           fi
           "$tool" "$vst"
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            arch -x86_64 "$tool" "$vst"
+            arch -x86_64 build/hostcheck
+          fi
           "$(find build -type f \( -name hostcheck -o -name hostcheck.exe \) |head -1)"
           case "$RUNNER_OS" in
             macOS) build/windowtest "$PWD/$vst";;

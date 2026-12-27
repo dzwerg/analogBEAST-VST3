@@ -352,7 +352,7 @@ teacherStyle.textContent=`
 .learning header .library>:not(#teacher){display:none}
 .learning #teacher{background:var(--accent);color:#171717;padding:0 12px}
 .learning #teacher span{display:inline}
-.learning #lesson[hidden]{display:none}
+#lesson[hidden]{display:none}
 @media(max-width:680px){.learning #teacher span{display:none}.learning #teacher{padding:0}.learning .brand{font-size:4cqw}.library .browser,.library .patch{min-width:0}}
 `
 document.head.append(teacherStyle)

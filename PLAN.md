@@ -1,7 +1,7 @@
 # analogBEAST VST3 0.1.0
 - [x] WP1 Inspect WEB, MPC, FUUB and the empty VST3 target. Freeze approved sources.
-- [ ] WP2 Native six-voice DSP, MIDI, automation, state and interchange.
-- [ ] WP3 Original web content in an attached native editor.
+- [x] WP2 Native six-voice DSP, MIDI, automation, state and interchange.
+- [x] WP3 Original web content in an attached native editor.
 - [ ] WP4 Windows x64, macOS universal and Linux x64 archives.
 - [ ] WP5 Validator, audio comparison, host tests, editor captures and CI.
 - [ ] WP6 Installation, SHA-256, draft release.

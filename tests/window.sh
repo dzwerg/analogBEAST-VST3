@@ -23,5 +23,11 @@ xdotool mousemove 699 288 mousedown 1
 shot filter
 xdotool mouseup 1 key Escape
 click 889 56
+xdotool mousemove 10 5
 shot teacher
+click 681 105
+xdotool mousemove 10 5
+shot studio
+# The keyboard must return after leaving the lesson.
+test "$(convert studio.png -crop 800x110+200+660 -format %k info:)" -gt 20
 kill -0 "$pid"

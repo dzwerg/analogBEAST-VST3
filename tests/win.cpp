@@ -34,7 +34,7 @@ int main(int argc,char** argv){
   SetCursorPos(x,56);waitUI(200);
   mouse_event(MOUSEEVENTF_LEFTDOWN,0,0,0,0);waitUI(80);mouse_event(MOUSEEVENTF_LEFTUP,0,0,0,0);
   waitUI(900);capture(w,x==708?"next.bmp":"teacher.bmp");
+  if(x==708&&!v.changed())return 6;
  }
- printf("Host change %d\n",v.changed());
- return v.changed()?0:6;
+ return 0;
 }

@@ -21,3 +21,6 @@ Run 52155958504 passed macOS universal and Linux. Windows host checked Noisy Key
 
 ## Release candidate
 CI 52156363854 passed all jobs. Draft 499901759 created for 8e60886. Inspected macOS archive and found blank CMake plist metadata. Added explicit bundle ID and version check. Reopen test covers spectrum, octave, keyboard and Teacher, with release of editor-only notes on detach. Six voices over seven presets at five rates used 1.469–3.168% of one CPU locally (DSP-only, four seconds per case, g++ -O3 -fwrapv). Initial reference render repeated with zero WEB error. Refresh existing draft only after all new tests succeed.
+
+## Final verification
+Release build 2d52980, CI 52156793041. All platform jobs and draft refresh passed. 47/47 validator tests on each architecture. Reviewed attached editor captures. Mac reopen test passed, bundle metadata confirmed. All five download digests matched GitHub draft 499901759. See QA.md for coverage and limits. Source archive targets the tested build, followed only by documentation. No publication or merge. Windows unsigned, macOS ad hoc only. Check OS security and host compatibility before public distribution.

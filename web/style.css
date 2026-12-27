@@ -1443,3 +1443,7 @@ canvas {
 #file-notice:empty {
   display: none;
 }
+.lower[hidden]{display:none!important}
+select option, select optgroup {background:#fff;color:#161616}
+html,body{margin:0;padding:0}
+main{width:99vw}

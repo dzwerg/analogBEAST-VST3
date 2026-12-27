@@ -7,3 +7,4 @@
 - [ ] WP6 Installation, SHA-256, draft release.
 Work on work/vst3 only. No merge or installation on owner hardware.
 - [x] Compile native DSP and run initial validator and paired WEB/MPC tests.
+- [x] Build attached editor adapters and embed offline web assets. Actual host checks pending.

@@ -3,3 +3,6 @@ WEB 811711d includes Teacher changes from 13884fd and startup fixes. MPC main fe
 
 ## DSP checkpoint
 Pinned SDK smoke CI 52136615641 passed on three platforms. Initial local Linux validator 47/47 without editor. Added switch text parsing after validator messages. g++ -O3 -fwrapv tests/render.cpp and node tests/audio.mjs passed, maximum absolute error 0 on 1.2M WEB samples across five rates, 50 fixed-point MPC comparisons passed. Initial elapsed/audio 0.0176 includes comparisons and I/O. Next attach editor, verify host and CI packages.
+
+## Editor checkpoint
+Linux and macOS processor-only CI passed. Normalized Windows SDK path after CMake invalid escape. Linux with WebKitGTK adapter passed validator 47/47. Added WKWebView, WebView2, GTK XEmbed, bridge, automation, project storage and MPC JSON. Next check actual windows, package tests and release draft.

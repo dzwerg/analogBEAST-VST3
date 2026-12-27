@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { factory, validPatch, randomPatch, specs, format } from './patches.js';
 import { controls, wheels, $ } from './controls.js';
-import { audio } from './audio.js';
+import {preset,unpack} from './mpc.js'
+import { audio,host } from './audio.js';
 import { input } from './input.js';
 import {
   webPatch,
@@ -19,6 +20,8 @@ function status(message, alert = false) {
   $('#status').textContent = message;
   $('#status').classList.toggle('alert', alert);
 }
+const memory={}
+const localStorage={getItem:k=>memory[k],setItem:(k,v)=>memory[k]=v}
 const storage = {
   get(key, fallback) {
     try {
@@ -71,11 +74,9 @@ function dialog(title, html) {
   modal.showModal();
 }
 function download(blob, name) {
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  const reader=new FileReader()
+  reader.onload=()=>host('save '+encodeURIComponent(name.replace(/[^a-zA-Z0-9._ -]/g,"_"))+' '+reader.result.split(',')[1])
+  reader.readAsDataURL(blob)
 }
 let lastTake;
 function recorded(blob, seconds) {
@@ -220,15 +221,16 @@ $('#files').onclick = () => {
     'Patch files',
     `
     <div class="file-actions">
+      <button class="dialog-btn" id="mpc">Export MPC JSON</button>
       <button class="dialog-btn" id="import-field">Import FIELD Preset</button>
       <button class="dialog-btn" id="export-field">Export FIELD Preset</button>
-      <button class="dialog-btn" id="import">Import WEB Preset</button>
+      <button class="dialog-btn" id="import">Import WEB / MPC</button>
       <button class="dialog-btn" id="export">Export WEB Preset</button>
       <button class="dialog-btn" id="import-bank">Import Preset Bank</button>
       <button class="dialog-btn" id="export-bank">Export All Presets (ZIP)</button>
     </div>
     <p>FIELD exports .aif for synth/ on open-field Base 74+ with analogBEAST v1.4.0 or v1.3. Hardware transfer is unverified. Import accepts .aif or FIELD JSON.</p>
-    <p>Save a single import to keep it. Importing a bank adds presets to this browser without replacing existing sounds.</p>
+    <p>Save a single import to keep it. Importing a bank adds presets to this project without replacing existing sounds.</p>
     <p role="status" id="file-notice"></p>
     <input id="file" type="file" hidden>
     <button class="dialog-btn" id="init">Init patch</button>
@@ -246,6 +248,7 @@ $('#files').onclick = () => {
     load(factory[0]);
     modal.close();
   };
+  $('#mpc').onclick=()=>jsonDownload(JSON.stringify({presets:[preset(activePatch())]}),patch.name)
   $('#export').onclick = () => jsonDownload(JSON.stringify(activePatch()), patch.name);
   $('#field-json').onclick = () => {
     const doc = exportField(activePatch());
@@ -287,6 +290,15 @@ $('#files').onclick = () => {
       try {
         if (f.size > (kind === 'bank' ? maxBankBytes : 65536)) throw new Error('File too large');
         const bytes = new Uint8Array(await f.arrayBuffer());
+        if(kind==='web'){
+          const data=JSON.parse(new TextDecoder().decode(bytes))
+          if(Array.isArray(data.presets)){
+            const bank=data.presets.map(unpack)
+            if(!bank.length)throw Error('Empty MPC bank')
+            if(bank.length>1&&!persist(mergeBank(user,bank)))return
+            load(bank[0]);modal.close();return
+          }
+        }
         if (kind === 'bank') {
           const bank = await importBank(bytes);
           if (!file.isConnected || !modal.open) return;
@@ -319,18 +331,12 @@ $('#help').onclick = () =>
     'Controls',
     '<p>Play A W S E D F T G Y H U J K · Z / X shift octaves · Esc stops all voices. Slide across the keys or play with several fingers. Strike lower on a key for more velocity.</p>' +
       '<p>Drag up or down. Hold Shift for fine adjustment, or use arrow keys. Double-click to restore a loaded value. The mod wheel sets vibrato. Brute feedback requires a Steiner filter.</p>' +
-      '<p>Choose MIDI to connect an input. Use REC to start and stop a WAV take (up to 10 minutes).</p>' +
-      '<p>FIELD v1.3 DSP · dzwerg · <a href="./source.zip" download>Source and licenses (GPL-3.0-only)</a></p>',
+      '<p>Use your DAW for MIDI routing, automation and recording.</p>' +
+      '<p>FIELD v1.3 DSP · dzwerg · GPL-3.0-only · See installation archive</p>',
   );
 list();
 load(factory[3]);
 status('Play keys A – K or tap the keyboard');
-if ('serviceWorker' in navigator && window.isSecureContext) {
-  navigator.serviceWorker
-    .register('./sw.js')
-    .catch(() => status('Offline cache unavailable · Keep the local server running', true));
-}
-
 // Keep both editing sessions in memory. Only the active one drives the synth.
 const teacher=document.createElement('button')
 teacher.id='teacher'
@@ -408,7 +414,7 @@ async function switchMode(){
     const url=new URL(location.href)
     if(inClass)url.searchParams.set('learn','1')
     else url.searchParams.delete('learn')
-    history.replaceState(history.state,'',url)
+
   }catch(e){
     if(inClass&&!lessonBox){
       document.body.classList.remove('learning')
@@ -427,3 +433,50 @@ async function switchMode(){
 teacher.onclick=switchMode
 buttonLabel()
 if(new URLSearchParams(location.search).has('learn'))switchMode()
+
+for(const id of ['power','record','learn'])$('#'+id).style.setProperty('display','none','important')
+const toggle=$('#midi')
+toggle.title='Show / hide keyboard'
+toggle.textContent='Keys'
+toggle.onclick=()=>{$('.lower').hidden=!$('.lower').hidden;saveFrame()}
+$('#panic').onclick=()=>{keyboard.panic();host('panic')}
+let last=[],ready=false,pending=false,prior=''
+function saveFrame(){
+ if(!ready)return
+ const doc=JSON.stringify({patch,memory,hidden:$('.lower').hidden,inClass,studio,lessonState})
+ if(doc!==prior){prior=doc;host('meta '+btoa(unescape(encodeURIComponent(doc))))}
+}
+window.edited=next=>{
+ if(!ready)return
+ let cmd='set'
+ next.forEach((v,i)=>{if(v!==last[i])cmd+=' '+i+' '+v})
+ last=next.slice()
+ if(cmd!=='set')host(cmd)
+ saveFrame()
+}
+window.receive=async(raw,samples,meta)=>{
+ try{
+ if(meta!==null){
+ ready=false
+ const state=meta?JSON.parse(decodeURIComponent(escape(atob(meta)))):{}
+ Object.assign(memory,state.memory||{})
+ user=storage.get('patches',[]).filter(validPatch);previous=JSON.stringify(user);list()
+ if(inClass)await switchMode()
+ lessonBox?.remove();lessonBox=null
+ if(state.inClass)await switchMode()
+ studio=state.studio
+ lessonState=state.lessonState
+ $('.lower').hidden=!!state.hidden
+ const target=validPatch(state.patch)?state.patch:factory[3]
+ load(patches.find(x=>x.name===target.name&&x.values.every((v,i)=>v===target.values[i]))||target,true)
+ last=[]
+ ready=true
+ }
+ if(raw.some((v,i)=>v!==last[i])){
+  values=raw.slice();last=raw.slice();paint();name();$('#wheel').paint(raw[11])
+ }
+ sound.frame(samples)
+ saveFrame()
+ }finally{pending=false}
+}
+setInterval(()=>{if(!pending){pending=true;host('poll')}},40)

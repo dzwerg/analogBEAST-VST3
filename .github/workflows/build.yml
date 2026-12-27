@@ -22,6 +22,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev xvfb xdotool imagemagick
       - if: runner.os == 'Windows'
         run: nuget install Microsoft.Web.WebView2 -Version 1.0.2903.40 -OutputDirectory deps -ExcludeVersion
+      - run: npm ci && npm run build
+        shell: bash
       - name: Configure
         shell: bash
         run: |
@@ -36,3 +38,8 @@ jobs:
           vst=$(find build -type d -name analogBEAST.vst3 |head -1)
           tool=$(find build -type f \( -name validator -o -name validator.exe \) |head -1)
           "$tool" "$vst"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: analogBEAST-${{ runner.os }}
+          path: build/VST3/Release/analogBEAST.vst3
+          if-no-files-found: error

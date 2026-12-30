@@ -4,7 +4,7 @@ import sys, zipfile, hashlib
 bundle=Path(sys.argv[1])
 platform=sys.argv[2]
 arch={'Windows':'x64','Linux':'x64','macOS':'arm64-x86_64'}[platform]
-out=Path(f'analogBEAST-0.1.0-{platform}-{arch}.zip')
+out=Path(f'analogBEAST-0.1.1-{platform}-{arch}.zip')
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
     for f in bundle.rglob('*'):
         if f.is_file(): z.write(f,f.relative_to(bundle.parent))

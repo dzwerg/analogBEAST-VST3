@@ -1,4 +1,4 @@
-# analogBEAST VST3 0.1.0
+# analogBEAST VST3 0.1.1
 
 ## Installation
 
@@ -21,3 +21,5 @@ Six voices, velocity, pitch bend (12 semitones each way), CC1, sustain CC64 and 
 GPL-3.0-only. See LICENSE and the bundled OFL font licenses. Steinberg VST3 SDK uses MIT terms. WebView2 is a Microsoft runtime dependency. VST is a trademark of Steinberg Media Technologies GmbH.
 
 Use Node 22, CMake 3.25+, Python 3 and a C++17 compiler. From a clean source checkout run the platform dependencies and commands in .github/workflows/build.yml. Run bash sdk.sh sdk, npm ci and npm run build before CMake. Configure with cmake -S . -B build -DVST3_SDK="$PWD/sdk" -DCMAKE_BUILD_TYPE=Release then run cmake --build build --config Release --target analogBEAST validator hostcheck windowtest. For universal macOS pass "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 at configure time. Find the bundle in build/VST3/Release. The matching source archive and SHA256SUMS accompany each draft.
+
+Factory bank v1 includes 7 legacy patches and 32 categorized MOVE patches. See RELEASE.md.

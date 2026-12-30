@@ -9,6 +9,7 @@ const cases=Array.from({length:50},(_,i)=>{
  p[13]=i%10;p[8]=i%5;p[29]=i%3;p[23]=i%2*52
  return [[44100,48000,88200,96000,192000][Math.floor(i/10)],...p]
 })
+for(const p of factory.slice(7)) cases.push([48000,...p.values])
 const r=spawnSync(process.argv[2],[],{input:cases.map(x=>x.join(' ')).join('\n'),maxBuffer:8000000})
 console.log(r.stderr?.toString());assert.equal(r.status,0)
 const buf=new Float32Array(r.stdout.buffer,r.stdout.byteOffset,r.stdout.length/4)

@@ -121,3 +121,6 @@ export function randomPatch() {
   values[43] = 23909;
   return { name: 'Random', values };
 }
+
+import {moveBank} from './move-bank.js';
+factory.push(...moveBank);

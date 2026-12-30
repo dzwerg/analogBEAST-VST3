@@ -114,9 +114,9 @@ function list() {
   patches = [...factory, ...user];
   menu.replaceChildren();
   patches.forEach((p, i) => {
-    if ([0, 5, 7].includes(i)) {
+    if (i === 0 || i === 5 || i === factory.length || (i < factory.length && p.category !== patches[i-1]?.category)) {
       const group = document.createElement('optgroup');
-      group.label = { 0: 'FIELD factory', 5: 'FIELD extras', 7: 'My patches' }[i];
+      group.label = { 0: 'FIELD factory', 5: 'FIELD extras', [factory.length]: "My patches" }[i] ?? p.category;
       menu.append(group);
     }
     menu.lastChild.append(new Option(p.name, i));

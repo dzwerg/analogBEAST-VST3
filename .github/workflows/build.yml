@@ -42,7 +42,7 @@ jobs:
           tool=$(find build -type f \( -name validator -o -name validator.exe \) |head -1)
           if [[ "$RUNNER_OS" == macOS ]]; then
             lipo "$vst/Contents/MacOS/analogBEAST" -verify_arch arm64 x86_64
-            test "$(plutil -extract CFBundleVersion raw "$vst/Contents/Info.plist")" = 0.1.0
+            test "$(plutil -extract CFBundleVersion raw "$vst/Contents/Info.plist")" = 0.1.1
             codesign --force --deep --sign - "$vst"
           fi
           "$tool" "$vst"
@@ -86,13 +86,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(ls dist/*.zip | wc -l)" = 3
-          git archive --prefix=analogBEAST-0.1.0/ --format=zip -o dist/analogBEAST-0.1.0-source.zip HEAD
+          git archive --prefix=analogBEAST-0.1.1/ --format=zip -o dist/analogBEAST-0.1.1-source.zip HEAD
           (cd dist && sha256sum *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
-          release=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[]|select(.tag_name=="v0.1.0")|.id')
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[]|select(.tag_name=="v0.1.1")|.id')
           if [[ -z "$release" ]]; then
-            gh release create v0.1.0 --draft --target "$GITHUB_SHA" --title "analogBEAST VST3 0.1.0" -F RELEASE.md dist/*
+            gh release create v0.1.1 --draft --target "$GITHUB_SHA" --title "analogBEAST VST3 0.1.1" -F RELEASE.md dist/*
           else
             test "$(gh api "repos/$GITHUB_REPOSITORY/releases/$release" --jq .draft)" = true
-            gh release upload v0.1.0 --clobber dist/*
-            gh release edit v0.1.0 --draft --target "$GITHUB_SHA" -F RELEASE.md
+            gh release upload v0.1.1 --clobber dist/*
+            gh release edit v0.1.1 --draft --target "$GITHUB_SHA" -F RELEASE.md
           fi
